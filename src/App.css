@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.App {
+  width: 100%;
+}
+.dashBoard {
+  width: calc(100% - 10px);
+  height: 100%;
+  margin: 0.5rem auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  column-gap: 5px;
+  flex: 5;
+}
+#root :where(aside, main) {
+  height: 100dvh;
+}
+
+aside {
+  flex: 1;
+  border-right: 2px dashed #ddd;
+}
+main {
+  width: 80vw;
+}
+.dashboard-sidebar > nav {
+  padding: 10px 0;
+}
+.dashboard-sidebar .nav-list > li {
+  text-align: left;
+  list-style: none;
+  padding: 0px 0px 3px 15px;
+  border-radius: 10px 0 0 10px;
+  cursor: pointer;
+}
+.dashboard-sidebar .nav-list > li:hover {
+  background-color: rgba(151, 183, 43, 0.3);
+}
+.dashboard-sidebar .nav-list > li:hover > a {
+  color: #333;
+}
+
+.dashboard-sidebar .nav-list > li > a {
+  font-family: "JetBrains Mono", monospace;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 5px;
+}
+.dashboard-sidebar .nav-list > li > a.active-link {
+  color: #333;
+  font-weight: bold;
+}
+.dashboard-sidebar .nav-list > li:has(a.active-link) {
+  box-shadow:
+    rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+    rgba(0, 0, 0, 0.3) 0px 30px 60px -30px,
+    rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+  transition: all ease-in 0.3s;
+}
+
+.dashboard-sidebar .title-navlist {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dashboard-sidebar .title-navlist > p,
+.dashboard-sidebar .title-navlist > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  padding: 5px 0;
+}
+.dashboard-sidebar .title-navlist > p {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+.dashboard-sidebar .title-navlist > p > span > svg {
+  font-size: 20px;
+}
+.dashboard-sidebar .nav-list {
+  display: flex;
+  flex-flow: column;
+  max-height: 0; /* Ban đầu ẩn nội dung */
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+}
+.dashboard-sidebar .nav-list-open .nav-list {
+  transition: max-height 0.5s ease-in;
+}
+.dashboard-sidebar.dashboard-sidebar-hidden {
+  display: none;
+}
+.header-sidebar.header-sidebar-hidden {
+  display: none;
+}
+@media (width <= 575px) {
+  #root {
+    flex-direction: column;
+  }
+  main {
+    width: 90vw;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,441 @@
+/* ============================================================
+   Telegram Downloader — Styles
+   ============================================================ */
+
+/* ---------- Trang ---------- */
+.tg-page {
+  position: relative;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 100vw;
+}
+
+/* ---------- Header ---------- */
+.tg-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.tg-header-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-text);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.tg-header-icon.on {
+  background: var(--accent);
+}
+.tg-header-icon.off {
+  background: var(--accent_2);
+}
+
+.tg-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.tg-version-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Status dot trong version tag */
+.tg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: shadow 1s infinite ease-in-out;
+}
+.tg-dot.on {
+  background: #97b72b;
+  color: #97b72b;
+}
+.tg-dot.off {
+  background-color: #e93232;
+  color: #e93232;
+}
+@keyframes shadow {
+  0%,
+  100% {
+    box-shadow: 0px 0px 1px 0px;
+  }
+  25% {
+    box-shadow: 0px 0px 3px 1px;
+  }
+  50% {
+    box-shadow: 0px 0px 6px 2px;
+  }
+  75% {
+    box-shadow: 0px 0px 3px 1px;
+  }
+}
+
+/* ---------- Card ---------- */
+.tg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.tg-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tg-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* ---------- Input ---------- */
+.tg-input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  outline: none;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.tg-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.tg-input.grow {
+  flex: 1;
+}
+
+/* ---------- Row ---------- */
+.tg-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- Button ---------- */
+.tg-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  -webkit-appearance: none;
+  background: var(--surface2);
+  color: var(--text-dim);
+}
+.tg-btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+.tg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Kích thước nhỏ gọn */
+.tg-btn.sm {
+  padding: 6px 12px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tg-btn.xs {
+  padding: 3px 8px;
+  font-size: 10px;
+}
+.tg-btn.pill {
+  padding: 8px 12px;
+}
+
+/* Icon sizes */
+.tg-icon-sm {
+  font-size: 16px;
+}
+.tg-icon-md {
+  font-size: 14px;
+}
+
+/* ---------- Media grid ---------- */
+.tg-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.tg-media-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tg-media-opt.selected {
+  border-color: var(--accent);
+  background: rgba(0, 136, 204, 0.09);
+}
+
+.tg-media-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.tg-media-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+.tg-media-opt.selected .tg-media-lbl {
+  color: var(--text);
+}
+
+.tg-media-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* ---------- File list ---------- */
+.tg-file-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tg-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  gap: 8px;
+}
+
+.tg-file-icon {
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+.tg-file-ext {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  color: var(--accent);
+  text-transform: uppercase;
+  min-width: 70px;
+}
+
+.tg-file-size,
+.tg-file-duration {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  width: 10%;
+}
+
+/* Progress */
+.tg-file-progress {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  font-weight: bold;
+  font-family: "JetBrains Mono", monospace;
+  width: 10%;
+  height: 12px;
+}
+.tg-file-progress small {
+  color: #333;
+  font-size: 11px;
+}
+.tg-file-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.15s linear;
+}
+
+/* Done actions */
+.tg-file-done-actions {
+  display: flex;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.tg-file-done-btn {
+  width: max-content;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px 7px;
+  color: #fff;
+}
+.tg-file-done-btn.check {
+  background: #97b72b;
+}
+.tg-file-done-btn.refresh {
+  background: #1f290a;
+}
+
+/* ---------- Log ---------- */
+.tg-log-wrap {
+  background: #09090b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tg-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-log-header-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tg-log {
+  height: 200px;
+  overflow-y: auto;
+  padding: 10px 13px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.tg-log-line {
+  display: flex;
+  gap: 9px;
+}
+
+.tg-log-time {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tg-log-msg {
+  word-break: break-all;
+  color: var(--text-dim);
+}
+.tg-log-msg.success {
+  color: var(--green);
+}
+.tg-log-msg.error {
+  color: var(--red);
+}
+.tg-log-msg.info {
+  color: #60a5fa;
+}
+.tg-log-msg.warn {
+  color: var(--yellow);
+}
+
+/* Modal placeholder */
+.tg-modal {
+  position: absolute;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 450px) {
+  .tg-page {
+    padding: 20px 5px;
+  }
+}
+
+@media (max-width: 500px) {
+  .tg-file-item {
+    flex-wrap: wrap;
+  }
+  .tg-file-size,
+  .tg-file-duration {
+    width: auto;
+  }
+  .tg-file-progress {
+    width: auto;
+    min-width: 80px;
+  }
+  .tg-media-grid {
+    gap: 5px;
+  }
+  .tg-media-opt {
+    padding: 8px 4px;
+  }
+  .tg-media-sub {
+    font-size: 8px;
+  }
+  .tg-btn.sm {
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tg-card {
+    padding: 14px;
+  }
+  .tg-title {
+    font-size: 15px;
+  }
+}

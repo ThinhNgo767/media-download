@@ -1,0 +1,59 @@
+.download-btn {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #111;
+}
+
+.download-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.progress-track,
+.progress-ring {
+  fill: none;
+  stroke-width: 7;
+}
+
+.progress-track {
+  stroke: #d9dce0;
+}
+
+.progress-ring {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50px 50px;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.progress-text {
+  font-size: 20px;
+  font-weight: 700;
+  fill: currentColor;
+  text-anchor: middle;
+}
+
+.progress-label {
+  font-size: 7px;
+  fill: currentColor;
+  text-anchor: middle;
+}
+
+.download-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.download-btn.completed {
+  color: #111;
+  cursor: default;
+}
