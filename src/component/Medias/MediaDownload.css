@@ -192,6 +192,7 @@
   font-size: 11px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
 }
 .md-btn.pill {
@@ -277,8 +278,10 @@
 .md-file-done-btn {
   width: max-content;
   border: none;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
   padding: 5px 7px;
   color: #fff;
@@ -309,6 +312,76 @@
 .md-modal {
   position: absolute;
 }
+#progressContainer {
+  width: 50%;
+  background-color: #cccccc;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+#progressBar {
+  width: 0%;
+  height: 13px;
+  background-color: rgba(151, 183, 43, 1);
+  line-height: 1;
+  position: relative;
+}
+
+.percentage {
+  position: absolute;
+  right: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: white;
+  padding-right: 5px;
+}
+#progressBar > small {
+  font-size: 9px;
+  position: absolute;
+  right: 0;
+  font-weight: 600;
+  transform: translate(0, 2px);
+  color: #fff;
+}
+span.text_download {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  width: 50%;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: bold;
+}
+span.ani-down small {
+  display: inline-block;
+  animation: spin 1s ease-in infinite;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+span.ani-down small:nth-child(1) {
+  animation-delay: 0.3s;
+}
+span.ani-down small:nth-child(2) {
+  animation-delay: 0.5s;
+}
+span.ani-down small:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes spin {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
 
 /* ============================================================
    RESPONSIVE
@@ -334,6 +407,11 @@
   .md-file-tags {
     justify-content: flex-start;
   }
+  .md-file-tag,
+  .md-file-done-btn {
+    flex: 1;
+  }
+
   .md-btn.sm {
     padding: 5px 10px;
     font-size: 10px;

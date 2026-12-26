@@ -63,6 +63,19 @@ export default function MediaDownload() {
     setStatus({ type, text });
   }
 
+  function displayText(text, length, hide) {
+    if (!text) return "";
+
+    if (text.length > Number(length)) {
+      return `${text.slice(0, Number(hide))}...${text.slice(
+        -8,
+        text.length + 1,
+      )}`;
+    } else {
+      return text;
+    }
+  }
+
   // Kiểm tra server khi load
   useEffect(() => {
     (async () => {
@@ -72,7 +85,7 @@ export default function MediaDownload() {
         });
         const data = await res.json();
         if (data.ready) {
-          addLog("🟢 Bot đã sẵn sàng!");
+          addLog("🟢 App đã sẵn sàng!");
           setDot("ready", "Sẵn sàng");
         } else {
           addLog("⚠ Server đang khởi động Telegram...");
@@ -111,12 +124,18 @@ export default function MediaDownload() {
         { headers: { "x-api-key": key } },
       );
       const data = await res.json();
-      const datas = data.datas.result;
+      const {
+        result: { datas },
+        cover,
+      } = data;
+
       const arr = Object.values(datas);
+
       if (!data.ok) throw new Error(data.error);
 
       const list = arr.map((f) => ({
         ...f,
+        cover,
         downloading: false,
         done: false,
         dlError: null,
@@ -231,10 +250,23 @@ export default function MediaDownload() {
           f.index === idx ? { ...f, done: false, progress: 0 } : f,
         ),
       );
-    }, 800);
+    }, 500);
+  }
+
+  function deleteItemDownloadDone(index) {
+    setFileList((prev) => prev.filter((i) => i.index !== index));
+  }
+
+  function clearLog() {
+    setLogs([]);
+    setTimeout(() => {
+      addLog("🟢 App đã sẵn sàng!");
+    }, 500);
   }
 
   const ready = status.type === "ready";
+
+  const hideText = displayText(url, 22, 12);
 
   return (
     <div className="md-page">
@@ -261,7 +293,7 @@ export default function MediaDownload() {
               type="url"
               inputMode="url"
               placeholder="Dán link media... vào đây..."
-              value={url}
+              value={hideText}
               onChange={(e) => setUrl(e.target.value)}
               disabled={busy}
               onKeyDown={(e) => e.key === "Enter" && !busy && handleFetch()}
@@ -333,7 +365,11 @@ export default function MediaDownload() {
 
                 {file.done ? (
                   <span className="md-file-done-actions">
-                    <button className="md-file-done-btn check" type="button">
+                    <button
+                      className="md-file-done-btn check"
+                      type="button"
+                      onClick={() => deleteItemDownloadDone(file.index)}
+                    >
                       <HiCheck />
                     </button>
                     <button
@@ -345,21 +381,52 @@ export default function MediaDownload() {
                     </button>
                   </span>
                 ) : (
-                  <Btn
-                    variant="primary"
-                    className="sm"
-                    onClick={() => downloadFile(file)}
-                    disabled={file.downloading}
-                  >
-                    <HiOutlineDownload /> Tải
-                  </Btn>
-                )}
-
-                {file.downloading && (
-                  <span className="md-progress">
-                    <small>Progress:</small>
-                    <small>{file.progress || 0}%</small>
-                  </span>
+                  <>
+                    {file.downloading && (
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                        }}
+                      >
+                        <span className="text_download">
+                          <small>Downloading</small>
+                          <span className="ani-down">
+                            <small>.</small>
+                            <small>.</small>
+                            <small>.</small>
+                          </span>
+                        </span>
+                        <div
+                          id="progressContainer"
+                          style={{
+                            backgroundColor: "#cccccc",
+                            height: "13px",
+                          }}
+                        >
+                          <div
+                            id="progressBar"
+                            style={{
+                              width: `${file.progress}0%`,
+                              height: "13px",
+                              backgroundColor: "rgba(151, 183, 43, 1)",
+                            }}
+                          >
+                            <small>{file.progress || 0}%</small>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    <Btn
+                      variant="primary"
+                      className="sm"
+                      onClick={() => downloadFile(file)}
+                      disabled={file.downloading}
+                    >
+                      <HiOutlineDownload /> Tải
+                    </Btn>
+                  </>
                 )}
               </div>
             </div>
@@ -368,6 +435,22 @@ export default function MediaDownload() {
       )}
 
       {/* Log placeholder (giữ nguyên vị trí, chưa có UI log) */}
+      <div className="tg-log-wrap">
+        <div className="tg-log-header">
+          <span className="tg-log-header-label">📟 Console</span>
+          <Btn onClick={clearLog} className="xs">
+            Xoá
+          </Btn>
+        </div>
+        <div className="tg-log" ref={logRef}>
+          {logs.map((l, i) => (
+            <div key={i} className="tg-log-line">
+              <span className="tg-log-time">{l.time}</span>
+              <span className={`tg-log-msg ${l.cls}`}>{l.msg}</span>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="md-modal"></div>
     </div>
   );
